@@ -52,7 +52,7 @@
       <!-- Main -->
       <div id="main">
         <nav class="chapter-nav" aria-label="Navigation des sections">
-          <a href="#one"><span>01</span> À propos</a>
+          <a href="#one" class="is-active"><span>01</span> À propos</a>
           <a href="#two"><span>02</span> Réalisations</a>
           <a href="#three"><span>03</span> Mon CV</a>
           <a href="#four"><span>04</span> Me joindre</a>
@@ -88,7 +88,7 @@
             </p>
             <ul class="feature-icons">
               <li class="icon solid fa-code">
-                Participation à Model United Nations 2025 à McGill University (MCMUN)
+                Partcipation à Model United Nations 2025 à McGill University (MCMUN)
                 <em>Récipiendaire du Staff award lors de la conférence de 2025</em>
               </li>
               <li class="icon solid fa-cubes">
@@ -189,8 +189,10 @@
     <script>
       (function () {
         const progress = document.querySelector(".scroll-progress");
-
-        if (!progress) return;
+        const chapterLinks = Array.from(document.querySelectorAll(".chapter-nav a[href^='#']"));
+        const sections = chapterLinks
+          .map((link) => document.querySelector(link.getAttribute("href")))
+          .filter(Boolean);
 
         function updateProgress() {
           const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -198,9 +200,38 @@
             ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
             : 100;
 
-          progress.style.width = percentage + "%";
-          progress.setAttribute("aria-valuenow", Math.round(percentage));
+          if (progress) {
+            progress.style.width = percentage + "%";
+            progress.setAttribute("aria-valuenow", Math.round(percentage));
+          }
+
+          const marker = window.scrollY + Math.min(window.innerHeight * 0.35, 220);
+          let activeIndex = 0;
+
+          sections.forEach((section, index) => {
+            if (section.offsetTop <= marker) activeIndex = index;
+          });
+
+          chapterLinks.forEach((link, index) => {
+            const isActive = index === activeIndex;
+            link.classList.toggle("is-active", isActive);
+            if (isActive) {
+              link.setAttribute("aria-current", "page");
+              if (window.innerWidth <= 736) {
+                link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+              }
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
         }
+
+        chapterLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            chapterLinks.forEach((item) => item.classList.remove("is-active"));
+            link.classList.add("is-active");
+          });
+        });
 
         window.addEventListener("scroll", updateProgress, { passive: true });
         window.addEventListener("resize", updateProgress);
