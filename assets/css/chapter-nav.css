@@ -1,0 +1,76 @@
+/* Sticky chapter links, styled to complement the existing warm palette. */
+.chapter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  padding: 0.75rem 1rem;
+  background: rgba(251, 247, 240, 0.96);
+  border-bottom: 1px solid #e0d2c3;
+  box-shadow: 0 0.35rem 1.25rem rgba(81, 66, 56, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.chapter-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  border: 0;
+  color: #65564c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chapter-nav a span {
+  display: inline-grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border: 1px solid #d8c8b7;
+  border-radius: 50%;
+  color: #a65338;
+  font-size: 0.65rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.chapter-nav a:hover span,
+.chapter-nav a:focus-visible span {
+  border-color: #a65338;
+  background: #a65338;
+  color: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media screen and (max-width: 736px) {
+  .chapter-nav {
+    justify-content: flex-start;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.6rem 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chapter-nav a {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .chapter-nav a span {
+    transition: none;
+  }
+}
