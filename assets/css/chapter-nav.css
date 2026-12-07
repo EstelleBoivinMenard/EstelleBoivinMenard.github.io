@@ -5,6 +5,7 @@
   z-index: 20;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: clamp(0.75rem, 3vw, 2.5rem);
   padding: 0.75rem 1rem;
   background: rgba(251, 247, 240, 0.96);
@@ -15,6 +16,7 @@
 }
 
 .chapter-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -25,6 +27,18 @@
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.chapter-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -0.55rem;
+  height: 2px;
+  background: #a65338;
+  transition: right 0.35s ease;
 }
 
 .chapter-nav a span {
@@ -36,14 +50,30 @@
   border-radius: 50%;
   color: #a65338;
   font-size: 0.65rem;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.chapter-nav a:hover,
+.chapter-nav a:focus-visible {
+  color: #a65338;
+  transform: translateY(-1px);
 }
 
 .chapter-nav a:hover span,
-.chapter-nav a:focus-visible span {
+.chapter-nav a:focus-visible span,
+.chapter-nav a.is-active span {
   border-color: #a65338;
   background: #a65338;
   color: #fff;
+  transform: scale(1.08);
+}
+
+.chapter-nav a.is-active {
+  color: #a65338;
+}
+
+.chapter-nav a.is-active::after {
+  right: 0;
 }
 
 .scroll-progress {
@@ -82,10 +112,9 @@ html {
     scroll-behavior: auto;
   }
 
-  .chapter-nav a span {
-    transition: none;
-  }
-
+  .chapter-nav a,
+  .chapter-nav a::after,
+  .chapter-nav a span,
   .scroll-progress {
     transition: none;
   }
