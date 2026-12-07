@@ -189,102 +189,78 @@
     <script>
       (function () {
         const progress = document.querySelector(".scroll-progress");
-        const chapterLinks = Array.from(
-          document.querySelectorAll(".chapter-nav a[href^='#']")
-        );
-        const sections = chapterLinks
-          .map((link) => document.querySelector(link.getAttribute("href")))
+        const chapterLinks = Array.from(document.querySelectorAll(".chapter-nav a[href^='#']"));
+        const sidebarLinks = Array.from(document.querySelectorAll("#nav a[href^='#']"));
+        const sections = ["#one", "#two", "#three", "#four"]
+          .map((selector) => document.querySelector(selector))
           .filter(Boolean);
 
         let activeIndex = -1;
         let scheduledFrame = null;
-        let isScrollingToSection = false;
-        let scrollUnlockTimer = null;
 
-        function setActiveLink(index) {
+        function setActiveSection(index) {
           if (index === activeIndex) return;
           activeIndex = index;
 
           chapterLinks.forEach((link, linkIndex) => {
-            const isActive = linkIndex === index;
-            link.classList.toggle("is-active", isActive);
-
-            if (isActive) {
+            const active = linkIndex === index;
+            link.classList.toggle("is-active", active);
+            if (active) {
               link.setAttribute("aria-current", "location");
               if (window.innerWidth <= 736) {
-                link.scrollIntoView({
-                  behavior: "smooth",
-                  block: "nearest",
-                  inline: "center"
-                });
+                link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
               }
             } else {
               link.removeAttribute("aria-current");
             }
           });
+
+          sidebarLinks.forEach((link, linkIndex) => {
+            link.classList.toggle("active", linkIndex === index);
+          });
         }
 
-        function updateProgressAndActiveLink() {
+        function updateNavigation() {
           scheduledFrame = null;
 
-          const scrollable =
-            document.documentElement.scrollHeight - window.innerHeight;
-          const percentage =
-            scrollable > 0
-              ? Math.min(
-                  100,
-                  Math.max(0, (window.scrollY / scrollable) * 100)
-                )
-              : 100;
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          const percentage = scrollable > 0
+            ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
+            : 100;
 
           if (progress) {
             progress.style.width = percentage + "%";
-            progress.setAttribute(
-              "aria-valuenow",
-              Math.round(percentage).toString()
-            );
+            progress.setAttribute("aria-valuenow", Math.round(percentage).toString());
           }
 
-          if (isScrollingToSection) return;
-
-          const navOffset =
-            document.querySelector(".chapter-nav")?.offsetHeight || 0;
-          const marker = window.scrollY + navOffset + window.innerHeight * 0.3;
-
+          const marker = window.scrollY + Math.min(window.innerHeight * 0.32, 220);
           let nextIndex = 0;
+
           sections.forEach((section, index) => {
             if (section.offsetTop <= marker) nextIndex = index;
           });
 
-          setActiveLink(nextIndex);
+          setActiveSection(nextIndex);
         }
 
-        function requestNavigationUpdate() {
+        function scheduleNavigationUpdate() {
           if (scheduledFrame !== null) return;
-          scheduledFrame = window.requestAnimationFrame(
-            updateProgressAndActiveLink
-          );
+          scheduledFrame = window.requestAnimationFrame(updateNavigation);
         }
 
-        chapterLinks.forEach((link, index) => {
+        [...chapterLinks, ...sidebarLinks].forEach((link) => {
           link.addEventListener("click", () => {
-            isScrollingToSection = true;
-            setActiveLink(index);
-            clearTimeout(scrollUnlockTimer);
-            scrollUnlockTimer = setTimeout(() => {
-              isScrollingToSection = false;
-              requestNavigationUpdate();
-            }, 900);
+            const target = document.querySelector(link.getAttribute("href"));
+            if (!target) return;
+            const index = sections.indexOf(target);
+            if (index >= 0) setActiveSection(index);
           });
         });
 
-        window.addEventListener("scroll", requestNavigationUpdate, {
-          passive: true
-        });
-        window.addEventListener("resize", requestNavigationUpdate);
-        window.addEventListener("load", requestNavigationUpdate);
-
-        updateProgressAndActiveLink();
+        window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
+        window.addEventListener("resize", scheduleNavigationUpdate);
+        window.addEventListener("load", scheduleNavigationUpdate);
+        updateNavigation();
       }());
     </script>
   </body>
