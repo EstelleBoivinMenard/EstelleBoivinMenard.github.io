@@ -668,6 +668,96 @@
   .next-escale strong {
     font-size: 19px;
   }
+}/* Dernière escale — Contact */
+
+.contact-card {
+  background: #173631;
+  border: 1px solid #c9aa73;
+  border-radius: 10px;
+  padding: 50px 35px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.contact-compass {
+  display: block;
+  color: #c9aa73;
+  font-size: 50px;
+  margin-bottom: 25px;
+}
+
+#main .contact-card h4 {
+  color: #f8f5ed;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.contact-card p {
+  color: #e0d5c2;
+  font-size: 16px;
+}
+
+.contact-details {
+  border-top: 1px solid #587268;
+  padding-top: 25px;
+  margin-top: 30px;
+}
+
+.contact-details small {
+  color: #c9aa73;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.contact-details p {
+  margin: 10px 0 25px;
+  overflow-wrap: anywhere;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #c9aa73;
+  color: #173631 !important;
+  padding: 12px 25px;
+  border-radius: 5px;
+  border: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.contact-button:hover {
+  background: #f8f5ed;
+}
+
+.return-start {
+  justify-content: center;
+  color: #947443;
+  font-size: 14px;
+  border: none;
+  margin-top: 10px;
+}
+
+.return-start:hover {
+  padding-left: 0;
+  color: #173631;
+}
+
+@media screen and (max-width: 736px) {
+  .contact-card {
+    padding: 30px 20px;
+  }
+
+  #main .contact-card h4 {
+    font-size: 25px;
+  }
+
+  .contact-card p {
+    font-size: 14px;
+  }
 }
 </style>
   </head>
@@ -971,32 +1061,54 @@
 
         <!-- Four -->
         <section id="four">
-          <div class="container">
-            <h3>Me joindre</h3>
-            <p>
-               N'hésitez pas à me contacter pour en apprendre plus sur moi et mon parcours,
-                    ou pour me partager des opportunités professionnelles.
-                    Il me fera plaisir de parler avec vous!
-            </p>
-            <div class="row gtr-uniform">
-              <div class="col-12">
-                <a
-                  href="mailto:estellebm@hotmail.com?subject=Sujet&body=Votre message ici."
-                  class="button primary"
-                >
-                  Envoyer un email
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+  <div class="container">
+
+    <span class="escale-kicker">
+      Escale 04 — Vers de nouveaux horizons
+    </span>
+
+    <h3>Me joindre</h3>
+
+    <div class="contact-card">
+
+      <span class="icon solid fa-compass contact-compass"
+            aria-hidden="true"></span>
+
+      <h4>Le voyage se poursuit.</h4>
+
+      <p>
+        Toute nouvelle rencontre ouvre la voie à de nouveaux horizons.
+        N'hésitez pas à me contacter pour en apprendre plus sur mon
+        parcours ou pour me partager des opportunités professionnelles.
+      </p>
+
+      <div class="contact-details">
+        <small>Université Laval · Québec</small>
+
+        <p>estelle.boivin-menard.1@ulaval.ca</p>
+
+        <a href="mailto:estelle.boivin-menard.1@ulaval.ca"
+           class="contact-button">
+          <span class="icon solid fa-envelope"></span>
+          Envoyer un courriel
+        </a>
+      </div>
+
+    </div>
+
+    <a href="#one" class="return-start next-escale">
+      <span>↑ Retour au point de départ</span>
+    </a>
+
+  </div>
+</section>
       </div>
 
       <!-- Footer -->
       <section id="footer">
         <div class="container">
           <ul class="copyright">
-            <li>&copy; Untitled. All rights reserved.</li>
+            <li>&copy; 2026 Estelle Boivin-Ménard.</li>
             <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
           </ul>
         </div>
