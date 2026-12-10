@@ -253,7 +253,101 @@
   font-size: 16px;
   color: #66736b;
   font-weight: normal;
+}/* Tampons de passeport */
+
+.passport-stamps {
+  display: grid;
+  gap: 20px;
+  margin: 30px 0 40px;
 }
+
+.stamp-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: #fffdf8;
+  border: 1px solid #d8cdb9;
+  border-radius: 8px;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.stamp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(23,54,49,0.08);
+}
+
+.passport-stamp {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border: 4px double #947443;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  color: #947443;
+}
+
+.passport-stamp small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.passport-stamp strong {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #173631;
+  line-height: 1.2;
+}
+
+.stamp-content {
+  min-width: 0;
+}
+
+.stamp-content h4 {
+  margin-bottom: 5px;
+  font-size: 21px;
+}
+
+.stamp-content span {
+  color: #947443;
+  font-size: 12px;
+}
+
+.stamp-content p {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 736px) {
+  .stamp-card {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .passport-stamp {
+    width: 75px;
+    height: 75px;
+  }
+
+  .passport-stamp strong {
+    font-size: 23px;
+  }
+
+  .passport-stamp small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .stamp-content h4 {
+    font-size: 17px;
+  }
+	}
 </style>
   </head>
   <body class="is-preload">
@@ -368,27 +462,58 @@
         <!-- Two -->
         <section id="two">
           <div class="container">
-            <h3>Mes réalisations</h3>
+            <span class="escale-kicker">
+  Escale 02 — Au-delà des frontières
+</span>
+
+<h3>Mes réalisations</h3>
             <p>
               Au delà d'obtenir mon diplôme, j'ai fait partie de quelques projets et me suis impliquée
               au sein d'organisations étudiantes et de conventions pan-américaines.
               Voici quelques-unes de mes réalisations qui m'ont permis de m'épanouir sur les plans professionnel et personnel.
             </p>
-            <ul class="feature-icons">
-              <li class="icon solid fa-code">
-                Partcipation à Model United Nations 2025 à McGill University (MCMUN)
-                <em>Récipiendaire du Staff award lors de la conférence de 2025</em>
-              </li>
-              <li class="icon solid fa-cubes">
-                Occupation du poste de DEI (Diversity, Equity and Inclusion) Director
-                au sein de l'organisation KAPPA ALPHA THETA (KAT) de l'Université McGill
-                <em>Mise en charge des initiatives de diversité et d'inclusion pour mon chapitre dans une organisation de plus de 270 000 membres</em>
-              </li>
-              <li class="icon solid fa-globe">
-                Échange universitaire à l'Université de Melbourne, en Australie
-                <em>Participation à un programme d'échange interculturel de 6 mois dans une Université à la réputation mondiale</em>
-              </li>
-            </ul>
+           <div class="passport-stamps">
+
+  <article class="stamp-card">
+    <div class="passport-stamp">
+      <small>Tampon</small>
+      <strong>01</strong>
+      <small>Parcours</small>
+    </div>
+    <div class="stamp-content">
+      <h4>Model United Nations</h4>
+      <span>McGill University · 2025</span>
+      <p>Récipiendaire du Staff Award lors de la conférence MCMUN de 2025.</p>
+    </div>
+  </article>
+
+  <article class="stamp-card">
+    <div class="passport-stamp">
+      <small>Tampon</small>
+      <strong>02</strong>
+      <small>Parcours</small>
+    </div>
+    <div class="stamp-content">
+      <h4>DEI Director</h4>
+      <span>Kappa Alpha Theta</span>
+      <p>Responsable des initiatives de diversité, d'équité et d'inclusion pour mon chapitre dans une organisation de plus de 270 000 membres.</p>
+    </div>
+  </article>
+
+  <article class="stamp-card">
+    <div class="passport-stamp">
+      <small>Tampon</small>
+      <strong>03</strong>
+      <small>Parcours</small>
+    </div>
+    <div class="stamp-content">
+      <h4>Échange à Melbourne</h4>
+      <span>University of Melbourne · Australie</span>
+      <p>Participation à un programme d'échange interculturel de 6 mois dans une université à la réputation mondiale.</p>
+    </div>
+  </article>
+
+</div>
 
             <h3>Capsule scientifique – Media Cloud</h3>
             <p>
