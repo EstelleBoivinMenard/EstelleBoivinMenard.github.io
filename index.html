@@ -10,11 +10,10 @@
     <meta charset="utf-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
    <link rel="stylesheet" href="assets/css/main.css?v=2" />
-<link rel="stylesheet" href="assets/css/chapter-nav.css?v=2" />
+
   </head>
   <body class="is-preload">
-    <div class="scroll-progress" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-
+   
     <!-- Header -->
     <section id="header">
       <header>
@@ -48,15 +47,49 @@
     </section>
 
     <!-- Wrapper -->
-    <div id="wrapper">
-      <!-- Main -->
-      <div id="main">
-        <nav class="chapter-nav" aria-label="Navigation des sections">
-          <a href="#one" class="is-active"><span>01</span> À propos</a>
-          <a href="#two"><span>02</span> Réalisations</a>
-          <a href="#three"><span>03</span> Mon CV</a>
-          <a href="#four"><span>04</span> Me joindre</a>
-        </nav>
+   <div id="wrapper">
+  <!-- Main -->
+  <div id="main">
+
+    <nav class="route-nav" aria-label="Itinéraire des escales">
+
+      <div class="route-heading">
+        <span>Itinéraire de découverte</span>
+        <span id="route-status">01 / 04</span>
+      </div>
+
+      <div class="route-links">
+
+        <div class="route-track" aria-hidden="true">
+          <span class="route-plane">✈</span>
+        </div>
+
+        <a href="#one">
+          <span class="route-dot"></span>
+          <small>Escale 01</small>
+          Le point de départ
+        </a>
+
+        <a href="#two">
+          <span class="route-dot"></span>
+          <small>Escale 02</small>
+          Au-delà des frontières
+        </a>
+
+        <a href="#three">
+          <span class="route-dot"></span>
+          <small>Escale 03</small>
+          Mon passeport professionnel
+        </a>
+
+        <a href="#four">
+          <span class="route-dot"></span>
+          <small>Escale 04</small>
+          Vers de nouveaux horizons
+        </a>
+
+      </div>
+    </nav>
 
         <!-- One -->
         <section id="one">
