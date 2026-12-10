@@ -504,6 +504,108 @@
   .journal-heading {
     font-size: 10px;
   }
+}/* Carte d'embarquement */
+
+.boarding-pass {
+  background: #fffdf8;
+  border: 1px solid #c9aa73;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 30px 0;
+}
+
+.boarding-header {
+  background: #173631;
+  color: #c9aa73;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.boarding-header .icon {
+  font-size: 25px;
+}
+
+.boarding-content {
+  padding: 30px;
+}
+
+.boarding-content small {
+  display: block;
+  color: #947443;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.boarding-content h4 {
+  font-size: 28px;
+  margin: 8px 0 25px;
+}
+
+.boarding-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.boarding-details strong {
+  color: #173631;
+  font-size: 16px;
+}
+
+.boarding-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 2px dashed #c9aa73;
+}
+
+.boarding-barcode {
+  width: 130px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    90deg,
+    #173631 0px,
+    #173631 2px,
+    transparent 2px,
+    transparent 5px,
+    #173631 5px,
+    #173631 9px,
+    transparent 9px,
+    transparent 12px
+  );
+}
+
+.cv-viewer {
+  display: block;
+  border-radius: 6px;
+}
+
+@media screen and (max-width: 736px) {
+  .boarding-content {
+    padding: 20px;
+  }
+
+  .boarding-content h4 {
+    font-size: 22px;
+  }
+
+  .boarding-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cv-viewer {
+    height: 650px !important;
+  }
 }
 </style>
   </head>
@@ -713,12 +815,53 @@
         <!-- Three -->
         <section id="three">
           <div class="container">
-            <h3>Mon CV</h3>
+            <span class="escale-kicker">
+  Escale 03 — Mon passeport professionnel
+</span>
+
+<h3>Mon CV</h3>
             <p>
               Vous trouverez ci-dessous mon curriculum vitae, avec plus de détails sur mes accomplissements,
               mon parcours et mes compétences.
             </p>
-            <iframe
+            <div class="boarding-pass">
+
+  <div class="boarding-header">
+    <span>Carte d'embarquement</span>
+    <span class="icon solid fa-plane"
+          aria-hidden="true"></span>
+  </div>
+
+  <div class="boarding-content">
+
+    <small>Passagère</small>
+    <h4>Estelle Boivin-Ménard</h4>
+
+    <div class="boarding-details">
+      <div>
+        <small>Destination</small>
+        <strong>Diplomatie</strong>
+      </div>
+      <div>
+        <small>Document</small>
+        <strong>Curriculum vitae</strong>
+      </div>
+    </div>
+
+    <div class="boarding-footer">
+      <div class="boarding-barcode"
+           aria-hidden="true"></div>
+
+      <a href="assets/cv/cv.pdf"
+         class="button primary"
+         download>
+        Télécharger le CV
+      </a>
+    </div>
+
+  </div>
+</div>
+			  <iframe
               class="cv-viewer"
               src="assets/cv/cv.pdf"
               title="Curriculum vitae d'Estelle Boivin-Ménard"
