@@ -430,6 +430,80 @@
   .stamp-icon {
     font-size: 20px;
   }
+}/* Journal de bord scientifique */
+
+.journal-card {
+  background: #173631;
+  border: 1px solid #c9aa73;
+  border-radius: 10px;
+  padding: 35px;
+  margin: 40px 0;
+  color: #e0d5c2;
+}
+
+.journal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c9aa73;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #587268;
+}
+
+.journal-heading .icon {
+  font-size: 25px;
+}
+
+#main .journal-card h3 {
+  color: #f8f5ed;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+#main .journal-card h4 {
+  color: #c9aa73;
+  font-size: 25px;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.journal-card p {
+  color: #e0d5c2;
+  font-size: 16px;
+}
+
+.journal-card video {
+  display: block;
+  width: 100%;
+  border: 1px solid #587268;
+  border-radius: 6px;
+}
+
+.journal-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c9aa73;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media screen and (max-width: 736px) {
+  .journal-card {
+    padding: 20px;
+  }
+
+  #main .journal-card h3 {
+    font-size: 24px;
+  }
+
+  .journal-heading {
+    font-size: 10px;
+  }
 }
 </style>
   </head>
@@ -606,15 +680,33 @@
 
 </div>
 
-            <h3>Capsule scientifique – Media Cloud</h3>
-            <p>
-              Dans le cadre du cours POL-6078, ma présentation de Media Cloud, un outil
-              de collecte et de visualisation de données de recherche.
-            </p>
+           <div class="journal-card">
 
-            <video controls preload="metadata" style="width: 100%;">
-              <source src="media-cloud.mp4" type="video/mp4">
-            </video>
+  <div class="journal-heading">
+    <span>Journal de bord · POL-6078</span>
+    <span class="icon solid fa-book-open"
+          aria-hidden="true"></span>
+  </div>
+
+  <h3>Capsule scientifique</h3>
+  <h4>Media Cloud</h4>
+
+  <p>
+    Dans le cadre du cours POL-6078, ma présentation de Media Cloud,
+    un outil de collecte et de visualisation de données de recherche.
+  </p>
+
+  <video controls preload="metadata">
+    <source src="media-cloud.mp4" type="video/mp4">
+  </video>
+
+  <div class="journal-footer">
+    <span class="icon solid fa-video"
+          aria-hidden="true"></span>
+    Exploration des outils de recherche numérique
+  </div>
+
+</div>
           </div>
         </section>
 
