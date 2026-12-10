@@ -337,84 +337,92 @@
     <script src="assets/js/breakpoints.min.js"></script>
     <script src="assets/js/util.js"></script>
     <script src="assets/js/main.js"></script>
-    <script>
-      (function () {
-        const progress = document.querySelector(".scroll-progress");
-        const chapterLinks = Array.from(document.querySelectorAll(".chapter-nav a[href^='#']"));
-        const sidebarLinks = Array.from(document.querySelectorAll("#nav a[href^='#']"));
-        const sections = ["#one", "#two", "#three", "#four"]
-          .map((selector) => document.querySelector(selector))
-          .filter(Boolean);
+   <script>
+  const plane = document.querySelector(".route-plane");
+  const route = document.querySelector(".route-nav");
+  const links = document.querySelectorAll(".route-links a");
+  const sections = ["one", "two", "three", "four"].map(
+    id => document.getElementById(id)
+  );
 
-        let activeIndex = -1;
-        let scheduledFrame = null;
+  function updatePlane() {
+    const offset = route.offsetHeight +
+      (parseFloat(getComputedStyle(route).top) || 0);
 
-        function setActiveSection(index) {
-          if (index === activeIndex) return;
-          activeIndex = index;
+    const marker = window.scrollY + offset + 10;
 
-          chapterLinks.forEach((link, linkIndex) => {
-            const active = linkIndex === index;
-            link.classList.toggle("is-active", active);
-            if (active) {
-              link.setAttribute("aria-current", "location");
-              if (window.innerWidth <= 736) {
-                link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-              }
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
+    const positions = sections.map(section =>
+      section.getBoundingClientRect().top + window.scrollY
+    );
 
-          sidebarLinks.forEach((link, linkIndex) => {
-            link.classList.toggle("active", linkIndex === index);
-          });
-        }
+    let active = 0;
+    let progression = 0;
 
-        function updateNavigation() {
-          scheduledFrame = null;
+    for (let i = 0; i < 3; i++) {
+      if (marker >= positions[i]) {
+        active = i;
 
-          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-          const percentage = scrollable > 0
-            ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
-            : 100;
+        const fraction = (marker - positions[i]) /
+          Math.max(1, positions[i + 1] - positions[i]);
 
-          if (progress) {
-            progress.style.width = percentage + "%";
-            progress.setAttribute("aria-valuenow", Math.round(percentage).toString());
-          }
+        progression = (i + Math.max(0, Math.min(1, fraction))) / 3;
+      }
+    }
 
-          const marker = window.scrollY + Math.min(window.innerHeight * 0.32, 220);
-          let nextIndex = 0;
+    if (marker >= positions[3] ||
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 3) {
+      active = 3;
+      progression = 1;
+    }
 
-          sections.forEach((section, index) => {
-            if (section.offsetTop <= marker) nextIndex = index;
-          });
+    plane.style.left = (progression * 100) + "%";
 
-          setActiveSection(nextIndex);
-        }
+    document.getElementById("route-status").textContent =
+      "0" + (active + 1) + " / 04";
 
-        function scheduleNavigationUpdate() {
-          if (scheduledFrame !== null) return;
-          scheduledFrame = window.requestAnimationFrame(updateNavigation);
-        }
+    links.forEach((link, index) => {
+      if (index === active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
 
-        [...chapterLinks, ...sidebarLinks].forEach((link) => {
-          link.addEventListener("click", () => {
-            const target = document.querySelector(link.getAttribute("href"));
-            if (!target) return;
-            const index = sections.indexOf(target);
-            if (index >= 0) setActiveSection(index);
-          });
-        });
+  let scheduled = false;
 
-        window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
-        window.addEventListener("resize", scheduleNavigationUpdate);
-        window.addEventListener("load", scheduleNavigationUpdate);
-        updateNavigation();
-      }());
-    </script>
-  </body>
-</html>
+  window.addEventListener("scroll", () => {
+    if (!scheduled) {
+      scheduled = true;
+
+      requestAnimationFrame(() => {
+        updatePlane();
+        scheduled = false;
+      });
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", updatePlane);
+  window.addEventListener("load", updatePlane);
+
+  links.forEach((link, index) => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+
+      const offset = route.offsetHeight +
+        (parseFloat(getComputedStyle(route).top) || 0);
+
+      window.scrollTo({
+        top: sections[index].getBoundingClientRect().top +
+          window.scrollY - offset,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto" : "smooth"
+      });
+    });
+  });
+
+  updatePlane();
+</script>
   </body>
 </html>
