@@ -8,9 +8,9 @@
   <head>
     <title>Estelle Boivin-Ménard | Site personnel</title>
     <meta charset="utf-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <link rel="stylesheet" href="assets/css/main.css?v=2" />
-<link rel="stylesheet" href="assets/css/chapter-nav.css?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2" />
+    <link rel="stylesheet" href="assets/css/chapter-nav.css?v=3" />
   </head>
   <body class="is-preload">
     <div class="scroll-progress" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
@@ -21,21 +21,13 @@
         <span class="image avatar">
           <img src="images/portrait.jpg" alt="Photo de profil d'Estelle Boivin-Ménard">
         </span>
-        <h1 id="logo"><a href="#">Estelle Boivin-Ménard</a></h1>
+        <h1 id="logo"><a href="#one">Estelle Boivin-Ménard</a></h1>
         <p>
           Étudiante à la maîtrise en études internationales<br />
           Profil Diplomatie | Université Laval<br />
           Passionnée par les enjeux politiques et la recherche en développement durable
         </p>
       </header>
-      <nav id="nav">
-        <ul>
-          <li><a href="#one" class="active">À propos</a></li>
-          <li><a href="#two">Mes réalisations</a></li>
-          <li><a href="#three">Mon CV</a></li>
-          <li><a href="#four">Me joindre</a></li>
-        </ul>
-      </nav>
       <footer>
         <ul class="icons">
           <li>
@@ -51,19 +43,41 @@
     <div id="wrapper">
       <!-- Main -->
       <div id="main">
-        <nav class="chapter-nav" aria-label="Navigation des sections">
-          <a href="#one" class="is-active"><span>01</span> À propos</a>
-          <a href="#two"><span>02</span> Réalisations</a>
-          <a href="#three"><span>03</span> Mon CV</a>
-          <a href="#four"><span>04</span> Me joindre</a>
+        <div class="journey-intro" aria-hidden="true">
+          <span class="journey-intro__stamp">CARNET DE VOYAGE · DIPLOMATIE</span>
+          <span class="journey-intro__route">Mon itinéraire professionnel</span>
+        </div>
+        <nav class="chapter-nav" aria-label="Itinéraire des escales" style="--plane-position: 12.5%;">
+          <a href="#one" class="is-active" aria-current="location">
+            <span class="stop-marker">01</span>
+            <span class="stop-label">Le point de départ</span>
+          </a>
+          <a href="#two">
+            <span class="stop-marker">02</span>
+            <span class="stop-label">Au-delà des frontières</span>
+          </a>
+          <a href="#three">
+            <span class="stop-marker">03</span>
+            <span class="stop-label">Mon passeport professionnel</span>
+          </a>
+          <a href="#four">
+            <span class="stop-marker">04</span>
+            <span class="stop-label">Vers de nouveaux horizons</span>
+          </a>
+          <span class="route-plane" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false">
+              <path d="M56 29.5 35 24 24 5.5c-1.6-2.7-5.7-1.9-6.1 1.2L16 19l-9-2.4c-2.6-.7-4.9 1.8-3.8 4.3l2.2 5.2-2.2 5.2c-1.1 2.5 1.2 5 3.8 4.3l9-2.4 1.9 12.3c.4 3.1 4.5 3.9 6.1 1.2L35 28l21-5.5c1.6-.4 1.6-2.6 0-3Z" />
+            </svg>
+          </span>
         </nav>
 
-        <!-- One -->
-        <section id="one">
+        <!-- Escale 01 -->
+        <section id="one" class="journey-section">
           <div class="image main" data-position="center">
             <img src="images/United-Nations.jpg" alt="Palais des Nations Unies à Genève" />
           </div>
           <div class="container">
+            <p class="section-kicker">Escale 01 · Montréal — Québec</p>
             <header class="major">
               <h2>Estelle Boivin-Ménard</h2>
               <p>Étudiante à la maîtrise en études internationales | Université Laval </p>
@@ -75,12 +89,19 @@
                Au cours de mon parcours universitaire, j'ai développé plusieurs compétences de recherche, d'analyse et de rédaction, que j'espère bientôt mettre à usage dans un poste
                contribuant à la promotion des intérêts et au rayonnement du Québec à l'international.
             </p>
+            <div class="next-stop">
+              <span class="next-stop__caption">Le voyage commence ici</span>
+              <a class="next-stop__link" href="#two">Prochaine escale <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
-        <!-- Two -->
-        <section id="two">
+
+        <!-- Escale 02 -->
+        <section id="two" class="journey-section">
           <div class="container">
-            <h3>Mes réalisations</h3>
+            <p class="section-kicker">Escale 02 · Rencontres &amp; engagements</p>
+            <h3>Au-delà des frontières</h3>
+            <p class="section-subtitle">Mes réalisations</p>
             <p>
               Au delà d'obtenir mon diplôme, j'ai fait partie de quelques projets et me suis impliquée
               au sein d'organisations étudiantes et de conventions pan-américaines.
@@ -111,13 +132,19 @@
             <video controls preload="metadata" style="width: 100%;">
               <source src="media-cloud.mp4" type="video/mp4">
             </video>
+            <div class="next-stop">
+              <span class="next-stop__caption">Un parcours fait de découvertes</span>
+              <a class="next-stop__link" href="#three">Prochaine escale <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
 
-        <!-- Three -->
-        <section id="three">
+        <!-- Escale 03 -->
+        <section id="three" class="journey-section">
           <div class="container">
-            <h3>Mon CV</h3>
+            <p class="section-kicker">Escale 03 · Compétences &amp; expérience</p>
+            <h3>Mon passeport professionnel</h3>
+            <p class="section-subtitle">Mon CV</p>
             <p>
               Vous trouverez ci-dessous mon curriculum vitae, avec plus de détails sur mes accomplissements,
               mon parcours et mes compétences.
@@ -141,13 +168,19 @@
                 </div>
               </article>
             </div>
+            <div class="next-stop">
+              <span class="next-stop__caption">Prête pour la suite</span>
+              <a class="next-stop__link" href="#four">Prochaine escale <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
 
-        <!-- Four -->
-        <section id="four">
+        <!-- Escale 04 -->
+        <section id="four" class="journey-section">
           <div class="container">
-            <h3>Me joindre</h3>
+            <p class="section-kicker">Escale 04 · La suite s’écrit ensemble</p>
+            <h3>Vers de nouveaux horizons</h3>
+            <p class="section-subtitle">Me joindre</p>
             <p>
                N'hésitez pas à me contacter pour en apprendre plus sur moi et mon parcours,
                     ou pour me partager des opportunités professionnelles.
@@ -162,6 +195,10 @@
                   Envoyer un email
                 </a>
               </div>
+            </div>
+            <div class="next-stop next-stop--return">
+              <span class="next-stop__caption">Chaque rencontre ouvre une nouvelle route</span>
+              <a class="next-stop__link" href="#one">Prochaine escale <span aria-hidden="true">↻</span></a>
             </div>
           </div>
         </section>
@@ -189,40 +226,27 @@
     <script>
       (function () {
         const progress = document.querySelector(".scroll-progress");
-        const chapterLinks = Array.from(document.querySelectorAll(".chapter-nav a[href^='#']"));
-        const sidebarLinks = Array.from(document.querySelectorAll("#nav a[href^='#']"));
+        const route = document.querySelector(".chapter-nav");
+        const routeLinks = Array.from(document.querySelectorAll(".chapter-nav a[href^='#']"));
         const sections = ["#one", "#two", "#three", "#four"]
           .map((selector) => document.querySelector(selector))
           .filter(Boolean);
-
         let activeIndex = -1;
         let scheduledFrame = null;
 
         function setActiveSection(index) {
           if (index === activeIndex) return;
           activeIndex = index;
-
-          chapterLinks.forEach((link, linkIndex) => {
+          routeLinks.forEach((link, linkIndex) => {
             const active = linkIndex === index;
             link.classList.toggle("is-active", active);
-            if (active) {
-              link.setAttribute("aria-current", "location");
-              if (window.innerWidth <= 736) {
-                link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-              }
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-
-          sidebarLinks.forEach((link, linkIndex) => {
-            link.classList.toggle("active", linkIndex === index);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
           });
         }
 
         function updateNavigation() {
           scheduledFrame = null;
-
           const scrollable = document.documentElement.scrollHeight - window.innerHeight;
           const percentage = scrollable > 0
             ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
@@ -233,14 +257,23 @@
             progress.setAttribute("aria-valuenow", Math.round(percentage).toString());
           }
 
-          const marker = window.scrollY + Math.min(window.innerHeight * 0.32, 220);
+          const marker = window.scrollY + Math.min(window.innerHeight * 0.34, 240);
+          const sectionTops = sections.map((section) => section.getBoundingClientRect().top + window.scrollY);
           let nextIndex = 0;
-
-          sections.forEach((section, index) => {
-            if (section.offsetTop <= marker) nextIndex = index;
+          sectionTops.forEach((top, index) => {
+            if (top <= marker) nextIndex = index;
           });
-
           setActiveSection(nextIndex);
+
+          if (route && sectionTops.length > 1) {
+            let segment = 0;
+            while (segment < sectionTops.length - 2 && marker >= sectionTops[segment + 1]) segment++;
+            const start = sectionTops[segment];
+            const end = sectionTops[segment + 1];
+            const fraction = Math.max(0, Math.min(1, (marker - start) / Math.max(1, end - start)));
+            const routeProgress = (segment + fraction) / (sectionTops.length - 1);
+            route.style.setProperty("--plane-position", (12.5 + routeProgress * 75) + "%");
+          }
         }
 
         function scheduleNavigationUpdate() {
@@ -248,10 +281,9 @@
           scheduledFrame = window.requestAnimationFrame(updateNavigation);
         }
 
-        [...chapterLinks, ...sidebarLinks].forEach((link) => {
+        routeLinks.forEach((link) => {
           link.addEventListener("click", () => {
             const target = document.querySelector(link.getAttribute("href"));
-            if (!target) return;
             const index = sections.indexOf(target);
             if (index >= 0) setActiveSection(index);
           });
