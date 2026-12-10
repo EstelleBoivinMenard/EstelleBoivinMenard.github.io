@@ -606,6 +606,68 @@
   .cv-viewer {
     height: 650px !important;
   }
+} /* Navigation vers la prochaine escale */
+
+.next-escale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #d8cdb9;
+  border-bottom: none;
+  padding: 25px 0;
+  margin-top: 35px;
+  text-decoration: none;
+  transition: padding 0.3s ease;
+}
+
+.next-escale small {
+  display: block;
+  color: #947443;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.next-escale strong {
+  display: block;
+  font-family: Georgia, serif;
+  color: #173631;
+  font-size: 24px;
+  font-weight: normal;
+  margin: 5px 0;
+}
+
+.next-escale div span {
+  color: #66736b;
+  font-size: 13px;
+}
+
+.next-arrow {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #173631;
+  color: #c9aa73;
+  font-size: 25px;
+  transition: transform 0.3s ease;
+}
+
+.next-escale:hover .next-arrow {
+  transform: translateX(8px);
+}
+
+.next-escale:hover {
+  padding-left: 10px;
+}
+
+@media screen and (max-width: 736px) {
+  .next-escale strong {
+    font-size: 19px;
+  }
 }
 </style>
   </head>
@@ -716,6 +778,14 @@
                Au cours de mon parcours universitaire, j'ai développé plusieurs compétences de recherche, d'analyse et de rédaction, que j'espère bientôt mettre à usage dans un poste
                contribuant à la promotion des intérêts et au rayonnement du Québec à l'international.
             </p>
+			  <a href="#two" class="next-escale">
+  <div>
+    <small>Prochaine escale · 02</small>
+    <strong>Au-delà des frontières</strong>
+    <span>Découvrir mes réalisations</span>
+  </div>
+  <span class="next-arrow">→</span>
+</a>
           </div>
         </section>
         <!-- Two -->
@@ -809,6 +879,14 @@
   </div>
 
 </div>
+			  <a href="#three" class="next-escale">
+  <div>
+    <small>Prochaine escale · 03</small>
+    <strong>Mon passeport professionnel</strong>
+    <span>Explorer mon parcours et mon CV</span>
+  </div>
+  <span class="next-arrow">→</span>
+</a>
           </div>
         </section>
 
@@ -880,6 +958,14 @@
                 </div>
               </article>
             </div>
+			  <a href="#four" class="next-escale">
+  <div>
+    <small>Dernière escale · 04</small>
+    <strong>Vers de nouveaux horizons</strong>
+    <span>Entrer en contact</span>
+  </div>
+  <span class="next-arrow">→</span>
+</a>
           </div>
         </section>
 
@@ -1009,7 +1095,25 @@
       });
     });
   });
+document.querySelectorAll(".next-escale").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
 
+    const target = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    const offset = route.offsetHeight +
+      (parseFloat(getComputedStyle(route).top) || 0);
+
+    window.scrollTo({
+      top: target.getBoundingClientRect().top +
+        window.scrollY - offset,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto" : "smooth"
+    });
+  });
+});
   updatePlane();
 </script>
   </body>
