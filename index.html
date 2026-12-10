@@ -10,7 +10,125 @@
     <meta charset="utf-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
    <link rel="stylesheet" href="assets/css/main.css?v=2" />
+<style>
+  /* Navigation en escales */
+  .route-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f8f5ed;
+    padding: 20px 15px;
+    border-bottom: 1px solid #d8cdb9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
 
+  .route-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #947443;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .route-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative;
+    margin-top: 25px;
+  }
+
+  /* Ligne pointillée */
+  .route-track {
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    top: 7px;
+    border-top: 2px dashed #a17a3f;
+    pointer-events: none;
+  }
+
+  /* Les quatre escales */
+  .route-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #173631;
+    text-decoration: none;
+    border: none;
+  }
+
+  .route-links small {
+    color: #947443;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+
+  .route-dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #173631;
+    border-radius: 50%;
+    background: #f8f5ed;
+    position: relative;
+  }
+
+  .route-links a:hover .route-dot,
+  .route-links a[aria-current] .route-dot {
+    background: #173631;
+  }
+
+  /* Petit avion */
+  .route-plane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+    color: #173631;
+    background: #f8f5ed;
+    border: 1px solid #d8cdb9;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+    z-index: 3;
+  }
+
+  /* Adaptation aux téléphones */
+  @media screen and (max-width: 1024px) {
+    .route-nav {
+      top: 44px;
+    }
+  }
+
+  @media screen and (max-width: 736px) {
+    .route-nav {
+      padding: 12px 8px;
+    }
+
+    .route-links a {
+      font-size: 10px;
+    }
+
+    .route-heading {
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .route-links small {
+      font-size: 9px;
+    }
+  }
+</style>
   </head>
   <body class="is-preload">
    
