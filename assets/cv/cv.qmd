@@ -1,0 +1,84 @@
+---
+title: "Estelle Boivin-Ménard"
+subtitle: "Étudiante à la maîtrise en études internationales | Diplomatie"
+lang: fr
+format:
+  pdf:
+    keep-tex: true
+    geometry: margin=1.5cm
+    fontsize: 10pt
+    documentclass: article
+    colorlinks: true
+    linkcolor: teal
+    pagestyle: empty
+---
+**Montréal, Québec** | 438-499-9436 | estellebm@hotmail.com
+
+## Profil professionnel
+
+Étudiante à la maîtrise en études internationales, profil Diplomatie, à l'Université Laval, je souhaite acquérir une première expérience professionnelle dans mon domaine. Mon parcours universitaire m'a permis de développer mes capacités d'analyse, de rédaction et de recherche. Mes expériences en service à la clientèle m'ont également permis d'acquérir rigueur, adaptabilité et aisance communicationnelle.
+
+## Formation
+
+**Université Laval — Québec**  
+Maîtrise en études internationales, profil Diplomatie  
+Août 2026 – En cours
+
+**Université McGill — Montréal**  
+Baccalauréat en science politique, mineure en développement international  
+Août 2023 – Juin 2026
+
+**University of Melbourne — Australie**  
+Échange universitaire  
+Juillet 2025 – Novembre 2025
+
+**Collège André-Grasset — Montréal**  
+Diplôme d'études collégiales en sciences humaines, profil Monde contemporain  
+Août 2021 – Mai 2023
+
+## Expérience professionnelle
+
+**Victoria's Secret — Conseillère en ventes**  
+Juin 2025 – Août 2025 | Montréal
+
+- Conseil personnalisé et recommandation de produits adaptés aux besoins de la clientèle.
+- Participation à l'aménagement visuel du magasin.
+
+**La Vitrine Québécoise — Assistante-styliste**  
+Août 2024 – Février 2025 | Montréal
+
+- Services de stylisme auprès de créateurs de mode québécois.
+- Accompagnement et conseil auprès de la clientèle.
+- Gestion des inventaires et communication avec les fournisseurs.
+
+**Pharmaprix — Cosméticienne**  
+Juillet 2023 – Août 2024 | Montréal
+
+- Accueil, accompagnement et conseil personnalisé auprès de la clientèle.
+- Recommandation de produits et de routines de soins.
+
+**Sephora — Conseillère beauté**  
+Juin 2022 – Octobre 2022 | Montréal
+
+- Analyse des besoins de la clientèle et recommandations personnalisées.
+- Vente et présentation de produits cosmétiques.
+
+## Engagements et réalisations
+
+- **Kappa Alpha Theta (2025)** : directrice des initiatives de diversité, d'équité et d'inclusion.
+- **McGill Model United Nations (2025)** : récipiendaire du Staff Award.
+- **Emerging Leaders Institute (2024)** : participation à une conférence de leadership à l'Université du Maryland.
+
+## Compétences
+
+- Recherche, analyse et rédaction
+- Organisation et gestion des priorités
+- Communication interpersonnelle
+- Travail d'équipe et adaptabilité
+- Organisation d'événements promotionnels
+
+## Langues
+
+- **Français :** langue maternelle
+- **Anglais :** bilingue
+- **Espagnol :** intermédiaire
