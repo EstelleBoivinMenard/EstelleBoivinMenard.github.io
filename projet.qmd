@@ -1,0 +1,166 @@
+
+---
+title: "Développement économique et représentation politique des femmes"
+author: "Estelle Boivin-Ménard"
+date: "2026-12-11"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-title: "Table des matières"
+    number-sections: true
+    theme: cosmo
+    embed-resources: true
+---
+
+
+```{=html}
+<div style="text-align: center; font-family: 'Times New Roman', serif; min-height: 90vh; padding-top: 60px;">
+
+<p>ESTELLE BOIVIN-MÉNARD</p>
+
+
+<p>OUTILS NUMÉRIQUES<br>
+POL-6078</p>
+
+
+<p>MINI-PROJET DE SESSION</p>
+
+
+<p><strong>DÉVELOPPEMENT ÉCONOMIQUE ET REPRÉSENTATION POLITIQUE DES FEMMES</strong></p>
+
+
+<p>PRÉSENTÉ À</p>
+
+
+<p>ADRIEN CLOUTIER</p>
+
+
+<p>Université Laval<br>
+Département de science politique<br>
+11 décembre 2026</p>
+
+</div>
+```
+  
+# Introduction et question de recherche
+
+Au sein des institutions politiques, la représentation des femmes varie beaucoup d'un État à l'autre. Tandis que certains explorent les motifs religieux et culturels pour faire raison de ces différences, plusieurs chercheurs se penchent plutôt sur l'impact économique de la chose. À quel point la proportion de femmes dans les parlements nationaux est-elle associée au développement économique de leurs États? C'est précisément à cette question que cet article tentera de répondre, par l'exploration de la littérature scientifique existante sur le sujet, puis par la collecte et l'analyse de données. Pour finir, cet article offrira une discussion des résultats ainsi que des outils numériques pertinents utilisés dans le cadre du cycle de recherche.
+
+# Revue littéraire et hypothèse
+
+## Revue littéraire
+
+Plusieurs études explorent la relation de la représentativité de genre dans les parlements vis-à vis les performances économiques nationales. Parmi eux, Dahlum et al. (2022) présentent que la diversité de perspectives, engendrée par une participation publique plus inclusive, peut entrainer des innovations technologiques suceptibles de stimuler l'économie nationale locale. Ces perspectives et expériences féminines, ayant été exclues 
+du processus décisionnel économique pendant très longtemps, pourraient donc représenter une source clé de croissance économique dans certains pays. Ce phénomène est soutenu par les résultats de l'article de Mirziyoyeva et Salahodjaev (2023), relevant une relation statistiquement forte entre la représentation parlementaire féminine et la croissance économique nationale dans 48 pays d'Europe et d'Asie. Ces auteurs soulèvent qu'une meilleure inclusion des femmes dans le domaine de la politique contribue à améliorer les institutions étatiques, entrainant une augmentation du capital humain qui se traduit ensuite en des recettes économiques nationales supérieures. Baskaran et al.(2024) arrivent, quant à eux, à des réultats similaires dans leur étude du portrait démographique politique indien. Les circonscriptions ayant élu au pouvoir des représentantes connaitraient une réalisation plus efficace de projets d'infrastructure, contribuant à stimuler les activités économiques locales.
+
+## Hypothèse
+
+À la lecture des études de ces auteurs, je pose l'hypothèse que les États comptant une plus grande proportion de femmes occupant des rôles parlementaires tendent à connaitre une croissance économique remaquable.
+
+## Outils de recherche documentaire
+
+Pour ma recherche documentaire, j'ai principalement utilisé Google Scholar, en combinaisant avec des mots-clés pertinents suggéré par l'IA (Claude), afin d'identifier des articles qui portent sur mon sujet. Ce choix était motivé par l'accessibilité de ces outils (gratuit, facile) et par leur flexibilité (mots-clés, filtres pour revues pertinentes). Les mots clés utilisés sont en anglais, comme cela me permettait d'accéder à un corpus plus large, soit "Women parlement representation" AND "economic growth OR GDP". 
+
+# Collecte de données
+
+## Source des données
+
+J'ai tiré mes données de World Development Indicator du World Bank, comme c'est une base de données que j'avais utilisé au sein de ma mineure en développment international lors de mon bac, et qu'il s'agit d'une ressource réputée pour extraire des données mondiales. J'ai utilisé les variables de proportion de sièges parlementaires occupées par des femmes et le taux de croissance annuel du GDP. J'ai chosi une période assez large, 2000-2024, pour tenir compte de la variation dans le temps de ces deux variables dans une ère où l'inclusion devient de plus en plus importante.
+
+## Outils et méthode de collecte
+
+Je me suis concentrée sur les outils que nous avons exploré dans le cadre des Datacamps comme je me sentais plus à l'aide avec ceux-ci. J'ai donc commencé par installer les packages WDI et dplyr, pour exclure les agrégats. J'ai sélectionner les pays ayant au moins 20 ans de données, ce qui me donne un échantillon total de 175 pays et leurs valeurs moyennes de proportion de femmes au parlement et de croissance annuelle. J'avais d'abord choisi 2010-2024 comme période d'analyse, mais trouvait que cette période n'illustrait pas à son meilleur l'entrée de plus de femmes mondialement aux postes de parlement (l'inclusion devenant plus importante dans les valeurs internationales). 
+
+# Analyse de données et visualisation
+
+## Analyse de données
+
+Avec le package dplyr, j'ai organisé mes données par pays, afin de calculer les moyennes des valeurs pour mes deux variables entre 2000 et 2024.
+```{r}
+library(WDI)
+library(dplyr)
+library(ggplot2)
+
+donnees <- WDI(
+  country = "all",
+  indicator = c(
+    femmes = "SG.GEN.PARL.ZS",
+    croissance = "NY.GDP.MKTP.KD.ZG"
+  ),
+  start = 2000,
+  end = 2024,
+  extra = TRUE
+)
+
+head(donnees)
+```
+```{r}
+donnees_propres <- donnees |>
+  filter(region != "Aggregates",
+         !is.na(femmes),
+         !is.na(croissance))
+
+donnees_moyennes <- donnees_propres |>
+  group_by(country) |>
+  summarise(
+    femmes_moyenne = mean(femmes),
+    croissance_moyenne = mean(croissance),
+    nb_annees = n()
+  ) |>
+  filter(nb_annees >= 20)
+
+head(donnees_moyennes)
+nrow(donnees_moyennes)
+```
+
+
+## Visualisation des résultats
+
+J'ai utilisé ggplot2 parce que, encore une fois, nous avons vu comment utiliser cet outil lors des Datacamps. J'ai généré un nuage de points pour montrer le lien entre mes deux variables, chaque point représentant un pays. J'ai aussi utilisé Claude ici pour peaufiner le style de mon graphique.
+```{r}
+ggplot(donnees_moyennes,
+       aes(x = femmes_moyenne,
+           y = croissance_moyenne)) +
+  geom_point(color = "#527A86", alpha = 0.7) +
+  geom_smooth(method = "lm", color = "#B54A4A") +
+  labs(
+    title = "Représentation parlementaire des femmes et croissance économique",
+    subtitle = "Moyennes nationales entre 2000 et 2024",
+    x = "Proportion moyenne de femmes au parlement (%)",
+    y = "Croissance annuelle moyenne du PIB (%)",
+    caption = "Source : Banque mondiale, World Development Indicators"
+  ) +
+  theme_minimal()
+```
+
+# Discussion
+
+## Interprétation des résultats
+
+Bien que semblement minimale, le nuage de points semble pointer à une relation positive entre le PIB moyen et le nombre de femmes au parlement, s'alignat avec les conclusions des auteurs discutés. Il est difficile de savoir si cette croissance économique est vraiment dûe à une présence féminine accrue dans les parlements. En effet, l'effet inverse pourrait être étudié; les pays plus nantis du monde pourraient avoir des filets sociaux et institutions plus forts, qui permettraient à plus de femmes d'obtenir ces opportunités malgré l'inégalité de genre. Cependant, ces résultats nous donnent une piste quant au lien entre les économies plus fortes et la présence supérieure de femmes dans la politique.
+
+## Justification des outils numériques
+
+Mon choix d'utiliser R pour ma collecte et visualisation de données est basé sur plusieurs facteurs. En effet, c'est premièrement un outil gratuit, en faisant une option très accessible. Il est flexible, et compte donc plusieurs packages avec diverses fonctionnalités qui permettent de collecter des données, les organiser et les visualiser en un seul outil comme avec les packages que j'ai utilisés (dplyr, WDI, ggplot2). De manière plus importante, il est compatible avec Quarto, rendant la tâche facile et ne requérant pas de manipulations additionnelles. R est populaire, ce qui permet d'avoir plusieurs ressources en ligne pour utiliser son language correctement. 
+
+## Limites
+
+Comme j'ai mentionné plus tôt, un lien de causalité inverse pourrait exister entre mes deux variables et je ne peux pas être sûre de la fiabilité de mes résultats. De plus d'autres facteurs que la présence féminine dans les parlements pourrait expliquer les fluctuations de PIB, comme les politiques adoptées, les chocs économiques, etc. Utiliser des moyennes nationales m'empêchent de plus d'analyser l'évolution des tendances de mes variables dans le temps.
+
+# Bibliographie
+
+Baskaran, T., Bhalotra, S., Min, B., & Uppal, Y. (2024). Women legislators and economic performance. *Journal of Economic Growth*, 29(2), 151–214. https://doi.org/10.1007/s10887-023-09236-6 
+
+Dahlum, S., Knutsen, C. H., & Mechkova, V. (2022). Women's political empowerment and economic growth. *World Development, 156*, 105822. https://doi.org/10.1016/j.worlddev.2022.105822
+
+Mirziyoyeva, Z., & Salahodjaev, R. (2023). Does representation of women in parliament promote economic growth? Considering evidence from Europe and Central Asia. *Frontiers in Political Science, 5*, 1120287. https://doi.org/10.3389/fpos.2023.1120287
+
+World Bank. (s. d.). *World Development Indicators* [Base de données]. Consulté le 9 décembre 2026, sur https://databank.worldbank.org/source/world-development-indicators
+
+```{r}
+#| include: false
+
+write.csv(donnees_propres, "~/Desktop/donnees.csv", row.names = FALSE)
+write.csv(donnees_moyennes, "~/Desktop/donnees_moyennes.csv", row.names = FALSE)
+```
